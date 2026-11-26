@@ -13,11 +13,7 @@ const { video, heading: Heading = 'h2' } = Astro.props;
 const { Content } = await render(video);
 ---
 
-<article
-  class="video-card"
-  data-placeholder-item={video.data.placeholder ? '' : undefined}
-  data-real-item={video.data.placeholder ? undefined : ''}
->
+<article class="video-card">
   <VideoFacade youtubeId={video.data.youtubeId} title={video.data.title} placeholder={video.data.placeholder} />
   <div class="video-card__text">
     <Heading class="video-card__title">{video.data.title}</Heading>

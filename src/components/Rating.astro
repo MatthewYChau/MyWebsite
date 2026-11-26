@@ -1,33 +1,71 @@
 ---
+/**
+ * A book rating shown as a sugar level: 1 to 5 sugar cubes, like ordering a drink
+ * with more or less sugar. The number comes from "rating" in each book file.
+ */
 interface Props {
   value: number;
   max?: number;
 }
 
 const { value, max = 5 } = Astro.props;
-const stars = Array.from({ length: max }, (_, index) => index < value);
+const cubes = Array.from({ length: max }, (_, index) => index < value);
+const label = `Sugar level ${value} of ${max}`;
 ---
 
-<span class="rating" role="img" aria-label={`Rated ${value} out of ${max}`}>
-  {stars.map((on) => <span class:list={['rating__star', { 'is-on': on }]} aria-hidden="true">★</span>)}
+<span class="rating" role="img" aria-label={label} title={label}>
+  {
+    cubes.map((on) => (
+      <svg class:list={['rating__cube', { 'is-on': on }]} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path class="rating__left" d="M4 8l8 4.5V21l-8-4.5z" />
+        <path class="rating__right" d="M20 8l-8 4.5V21l8-4.5z" />
+        <path class="rating__top" d="M12 3.5L20 8l-8 4.5L4 8z" />
+      </svg>
+    ))
+  }
 </span>
 
 <style>
   .rating {
     display: inline-flex;
-    gap: 1px;
-    font-size: var(--text-md);
+    gap: 2px;
     line-height: 1;
     white-space: nowrap;
   }
 
-  .rating__star {
-    color: var(--color-paper-shade);
-    -webkit-text-stroke: 1px var(--color-ink-soft);
+  .rating__cube {
+    width: 1.25rem;
+    height: 1.25rem;
+    overflow: visible;
   }
 
-  .rating__star.is-on {
-    color: var(--color-red);
-    -webkit-text-stroke: 1px var(--color-red-deep);
+  .rating__cube path {
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  /* an empty place: just a faint dashed outline */
+  .rating__cube:not(.is-on) path {
+    fill: none;
+    stroke: var(--color-ink-soft);
+    stroke-dasharray: 2 2;
+    opacity: 0.5;
+  }
+
+  /* a sugar cube: white top, shaded sides */
+  .rating__cube.is-on path {
+    stroke: var(--color-ink);
+  }
+
+  .rating__cube.is-on .rating__top {
+    fill: #fff;
+  }
+
+  .rating__cube.is-on .rating__left {
+    fill: var(--color-paper-shade);
+  }
+
+  .rating__cube.is-on .rating__right {
+    fill: var(--color-grout);
   }
 </style>

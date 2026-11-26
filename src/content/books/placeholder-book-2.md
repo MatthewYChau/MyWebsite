@@ -2,7 +2,9 @@
 code: B2
 title: PLACEHOLDER Book Title Two
 author: PLACEHOLDER Author
-rating: 3
+rating: 4
+nonFiction: true
+recommended: false
 pairedDrink:
   zh: 檸檬茶
   en: Lemon tea

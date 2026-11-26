@@ -5,7 +5,7 @@ import { getOrdered } from '../lib/content';
 const socials = await getOrdered('socials');
 ---
 
-<div class="flyer" data-filter-group>
+<div class="flyer">
   <div class="flyer__head">
     <p class="flyer__zh" lang="zh-Hant" aria-hidden="true">外賣</p>
     <div>
@@ -17,11 +17,7 @@ const socials = await getOrdered('socials');
   <ul class="flyer__list">
     {
       socials.map(({ data }) => (
-        <li
-          class="flyer__item"
-          data-placeholder-item={data.placeholder ? '' : undefined}
-          data-real-item={data.placeholder ? undefined : ''}
-        >
+        <li class="flyer__item">
           <span class="flyer__label">{data.label}</span>
           {data.placeholder ? (
             <span class="placeholder-badge">PLACEHOLDER</span>

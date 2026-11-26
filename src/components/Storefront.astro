@@ -26,6 +26,38 @@ import StorefrontInterior from './StorefrontInterior.astro';
 
       <div class="glass">
         <div class="window window--left" aria-hidden="true">
+          <!-- seen through the glass: the booth by the window, two diners facing each other over tea -->
+          <svg class="window__room" viewBox="0 0 300 270" focusable="false">
+            <g class="sil">
+              <!-- bench, table, bench, seen from the side -->
+              <path d="M40 270V113Q40 104 49 104Q58 104 58 113V270Z"></path>
+              <rect x="58" y="198" width="50" height="14" rx="3"></rect>
+              <rect x="58" y="212" width="46" height="58"></rect>
+              <rect x="108" y="158" width="84" height="7" rx="2"></rect>
+              <rect x="147" y="165" width="6" height="97"></rect>
+              <rect x="130" y="262" width="40" height="6" rx="2"></rect>
+              <rect x="192" y="198" width="50" height="14" rx="3"></rect>
+              <rect x="196" y="212" width="46" height="58"></rect>
+              <path d="M242 270V113Q242 104 251 104Q260 104 260 113V270Z"></path>
+              <!-- the diner on the left bench -->
+              <circle cx="86" cy="92" r="15"></circle>
+              <path d="M68 200L70 128Q72 112 86 112Q99 112 101 126L100 200Z"></path>
+              <path d="M94 132L120 150H134V159H116L90 142Z"></path>
+              <rect x="78" y="190" width="50" height="14" rx="7"></rect>
+              <rect x="118" y="200" width="12" height="66" rx="5"></rect>
+              <rect x="116" y="262" width="22" height="8" rx="3"></rect>
+              <!-- the diner on the right bench -->
+              <circle cx="214" cy="92" r="15"></circle>
+              <path d="M232 200L230 128Q228 112 214 112Q201 112 199 126L200 200Z"></path>
+              <path d="M206 132L180 150H166V159H184L210 142Z"></path>
+              <rect x="172" y="190" width="50" height="14" rx="7"></rect>
+              <rect x="170" y="200" width="12" height="66" rx="5"></rect>
+              <rect x="162" y="262" width="22" height="8" rx="3"></rect>
+              <!-- two cups of milk tea -->
+              <path d="M136 146h12l-2 12h-8z M152 146h12l-2 12h-8z"></path>
+              <path class="sil__line" d="M136 149q-5 0 -5 4t6 4 M164 149q5 0 5 4t-6 4"></path>
+            </g>
+          </svg>
           <span class="poster poster--green" lang="zh-Hant">特餐</span>
           <span class="poster poster--white" lang="zh-Hant">小食</span>
           <span class="open-sign">OPEN</span>
@@ -45,6 +77,31 @@ import StorefrontInterior from './StorefrontInterior.astro';
         </button>
 
         <div class="window window--right" aria-hidden="true">
+          <!-- seen through the glass: the booth by the window, one diner with a cup of tea -->
+          <svg class="window__room" viewBox="0 0 300 270" focusable="false">
+            <g class="sil">
+              <!-- bench, table, bench, seen from the side -->
+              <path d="M40 270V113Q40 104 49 104Q58 104 58 113V270Z"></path>
+              <rect x="58" y="198" width="50" height="14" rx="3"></rect>
+              <rect x="58" y="212" width="46" height="58"></rect>
+              <rect x="108" y="158" width="84" height="7" rx="2"></rect>
+              <rect x="147" y="165" width="6" height="97"></rect>
+              <rect x="130" y="262" width="40" height="6" rx="2"></rect>
+              <rect x="192" y="198" width="50" height="14" rx="3"></rect>
+              <rect x="196" y="212" width="46" height="58"></rect>
+              <path d="M242 270V113Q242 104 251 104Q260 104 260 113V270Z"></path>
+              <!-- the diner, reaching for their tea -->
+              <circle cx="86" cy="92" r="15"></circle>
+              <path d="M68 200L70 128Q72 112 86 112Q99 112 101 126L100 200Z"></path>
+              <path d="M94 132L120 150H134V159H116L90 142Z"></path>
+              <rect x="78" y="190" width="50" height="14" rx="7"></rect>
+              <rect x="118" y="200" width="12" height="66" rx="5"></rect>
+              <rect x="116" y="262" width="22" height="8" rx="3"></rect>
+              <!-- a cup of milk tea -->
+              <path d="M138 146h12l-2 12h-8z"></path>
+              <path class="sil__line" d="M150 149q5 0 5 4t-6 4"></path>
+            </g>
+          </svg>
           <span class="poster poster--white" lang="zh-Hant">甜品</span>
           <span class="poster poster--green" lang="zh-Hant">飲品</span>
         </div>
@@ -212,10 +269,44 @@ import StorefrontInterior from './StorefrontInterior.astro';
     align-content: flex-start;
     gap: var(--space-2);
     padding: var(--space-3);
-    background:
-      linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.16) 38%, transparent 46%),
-      linear-gradient(rgb(247 201 107 / 0.92), rgb(226 164 74 / 0.9));
+    background: linear-gradient(rgb(247 201 107 / 0.92), rgb(226 164 74 / 0.9));
     overflow: hidden;
+  }
+
+  /* the shine on the glass, in front of everything behind it */
+  .window::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.16) 38%, transparent 46%);
+    pointer-events: none;
+  }
+
+  /*
+   * The booth by each window, seen through the glass as a warm shadow: bench, table, bench.
+   * It fills the lower part of the window so the posters and the OPEN sign stay clear, and is
+   * sized by the window's height. On a narrow window only the middle shows: the diners and the table.
+   */
+  .window__room {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    height: 72%;
+    aspect-ratio: 300 / 270;
+    overflow: visible;
+    transform: translateX(-50%);
+  }
+
+  .sil {
+    fill: #4e280c;
+    opacity: 0.5;
+  }
+
+  .sil__line {
+    fill: none;
+    stroke: #4e280c;
+    stroke-width: 2;
   }
 
   .poster {
@@ -240,10 +331,11 @@ import StorefrontInterior from './StorefrontInterior.astro';
     color: var(--color-red);
   }
 
+  /* hangs from the top of the window on two cords */
   .open-sign {
     position: absolute;
-    right: var(--space-2);
-    bottom: var(--space-2);
+    top: clamp(1.75rem, 5vh, 2.75rem);
+    right: var(--space-3);
     padding: 0.1rem var(--space-2);
     border: 2px solid #3aa0ff;
     border-radius: var(--radius-sm);
@@ -258,6 +350,23 @@ import StorefrontInterior from './StorefrontInterior.astro';
       0 0 8px #3aa0ff,
       inset 0 0 8px rgb(58 160 255 / 0.6);
     background: rgb(20 26 38 / 0.75);
+  }
+
+  /* the two cords, running up from the sign; the window edge cuts them off at the top */
+  .open-sign::before {
+    content: '';
+    position: absolute;
+    bottom: calc(100% + 2px);
+    left: 18%;
+    right: 18%;
+    height: 30rem;
+    border-inline: 1.5px solid rgb(27 23 20 / 0.7);
+  }
+
+  /* posters are stuck to the glass in front of the cords */
+  .poster {
+    position: relative;
+    z-index: 1;
   }
 
   .door {
@@ -529,6 +638,23 @@ import StorefrontInterior from './StorefrontInterior.astro';
     }
     to {
       opacity: 0;
+    }
+  }
+
+  /* narrower windows: the sign drops onto its own row just below the posters, so they never overlap */
+  @media (max-width: 42rem) {
+    .window--left::after {
+      content: '';
+      flex-basis: 100%;
+      order: 1;
+    }
+
+    .open-sign {
+      position: relative;
+      top: auto;
+      right: auto;
+      order: 2;
+      margin: var(--space-2) 0 0 auto;
     }
   }
 

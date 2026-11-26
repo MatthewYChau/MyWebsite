@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import DrinkFilters from '../components/DrinkFilters.astro';
 import DrinksMenu from '../components/DrinksMenu.astro';
 import MenuFilters from '../components/MenuFilters.astro';
 import MenuLegend from '../components/MenuLegend.astro';
@@ -93,6 +94,7 @@ const variantFor = { mains: 'medium', sides: 'compact', desserts: 'medium' } as 
 
   <section class="wrap section" aria-labelledby="drinks-title">
     <SectionHeader id="drinks-title" zh="飲品" en="Drinks" note="Book reviews, each paired with a drink" plate />
+    <DrinkFilters />
     <DrinksMenu />
   </section>
 
@@ -101,7 +103,7 @@ const variantFor = { mains: 'medium', sides: 'compact', desserts: 'medium' } as 
       <SectionHeader id="photos-title" zh="相片牆" en="Photo Wall" note="My photography" plate>
         <a class="section-head__more" href="/photos/">See the whole wall</a>
       </SectionHeader>
-      <ul class="photo-strip" data-filter-group>
+      <ul class="photo-strip">
         {
           featuredPhotos.map((photo, index) => (
             <li>
@@ -109,7 +111,6 @@ const variantFor = { mains: 'medium', sides: 'compact', desserts: 'medium' } as 
             </li>
           ))
         }
-        <li class="empty-note" data-empty hidden>No photos match the filters.</li>
       </ul>
     </div>
   </section>
@@ -118,9 +119,8 @@ const variantFor = { mains: 'medium', sides: 'compact', desserts: 'medium' } as 
     <SectionHeader id="kitchen-title" en="Open Kitchen" note="Latest videos" plate>
       <a class="section-head__more" href="/kitchen/">Watch all videos</a>
     </SectionHeader>
-    <div class="video-grid" data-filter-group>
+    <div class="video-grid">
       {latestVideos.map((video) => <VideoCard video={video} heading="h3" />)}
-      <p class="empty-note" data-empty hidden>No videos match the filters.</p>
     </div>
   </section>
 
@@ -182,10 +182,6 @@ const variantFor = { mains: 'medium', sides: 'compact', desserts: 'medium' } as 
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-6) var(--space-5);
     padding-block: var(--space-4);
-  }
-
-  .photo-strip .empty-note {
-    grid-column: 1 / -1;
   }
 
   @media (min-width: 48rem) {

@@ -19,7 +19,15 @@
         <span class="hours__label"><span lang="zh-Hant">營業時間</span> Opening hours</span>
         <span class="hours__value">Graduating April 2027</span>
       </p>
-      <a class="btn" href="/menu/">View full menu</a>
+      <p class="shop__actions">
+        <button type="button" class="btn btn--quiet js-only" data-storefront-replay>
+          <svg class="shop__door" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M12 3v18M10 12h.01M14 12h.01"></path>
+          </svg>
+          Step back outside
+        </button>
+        <a class="btn" href="/menu/">View full menu</a>
+      </p>
     </div>
   </div>
 </section>
@@ -124,6 +132,22 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
+  }
+
+  .shop__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .shop__door {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .hours {

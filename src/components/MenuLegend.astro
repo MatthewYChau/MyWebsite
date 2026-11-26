@@ -1,12 +1,11 @@
 ---
 /**
- * Explains the marks on the menu: chilies (spice) and the leaf (vegan).
+ * Explains the chilies on the menu (spice = how demanding a project was).
  * "card" sits in the sidebar above the order slip on wide screens.
  * "inline" sits in the filter box on smaller screens.
  * Only one of the two shows at a time.
  */
 import SpiceLevel from './SpiceLevel.astro';
-import VeganLeaf from './VeganLeaf.astro';
 
 interface Props {
   variant?: 'card' | 'inline';
@@ -39,14 +38,6 @@ const levels = [
         </div>
       ))
     }
-    <div class="legend__row">
-      <dt>
-        <VeganLeaf />
-      </dt>
-      <dd>
-        <strong>Vegan</strong> still in progress
-      </dd>
-    </div>
   </dl>
   <p class="legend__note">Spice is how demanding it was. Prep time is how long it took.</p>
 </section>
@@ -86,7 +77,7 @@ const levels = [
     min-height: 1.75rem;
   }
 
-  /* same width for every mark, so the words line up */
+  /* same width for every set of chilies, so the words line up */
   .legend__row dt {
     display: flex;
     flex: none;
@@ -129,9 +120,9 @@ const levels = [
     border-top: 1px dashed var(--color-ink-soft);
   }
 
-  @media (min-width: 30rem) {
+  @media (min-width: 48rem) {
     .legend--inline .legend__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 

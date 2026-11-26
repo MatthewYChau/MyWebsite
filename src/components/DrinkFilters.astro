@@ -1,0 +1,62 @@
+---
+/**
+ * Kitchen requests above the drinks (book reviews). Needs JavaScript, so it hides without it.
+ * 走冰 No ice shows non-fiction only. 少甜 Less sweet shows my recommendations only.
+ * Each book sets nonFiction and recommended in its file in src/content/books.
+ */
+import '../styles/filters.css';
+
+const requests = [
+  { flag: 'non-fiction', zh: '走冰', en: 'No ice', tip: 'Non-fiction only.' },
+  { flag: 'recommended', zh: '少甜', en: 'Less sweet', tip: 'Only the books I recommend.' },
+];
+---
+
+<div class="filters filters--drinks js-only" data-filters="drinks">
+  <div class="filters__group" role="group" aria-label="Drink requests">
+    <span class="filters__label">Requests</span>
+    {
+      requests.map((request) => (
+        <span class="request">
+          <button
+            type="button"
+            class="chip chip--request"
+            aria-pressed="false"
+            data-filter-flag={request.flag}
+            aria-describedby={`tip-${request.flag}`}
+          >
+            <span class="chip__zh" lang="zh-Hant">
+              {request.zh}
+            </span>
+            <span class="chip__sub">{request.en}</span>
+          </button>
+          <span class="tip" role="tooltip" id={`tip-${request.flag}`}>
+            {request.tip}
+          </span>
+        </span>
+      ))
+    }
+  </div>
+
+  <p class="filters__status">
+    <span aria-live="polite" data-filter-status></span>
+    <button type="button" class="filters__clear" data-filter-clear>Clear requests</button>
+  </p>
+
+  <p class="filters__note">Sugar level is my rating: the more cubes, the more I enjoyed it.</p>
+</div>
+
+<script>
+  import '../scripts/filters';
+</script>
+
+<style>
+  .filters--drinks {
+    margin-bottom: var(--space-4);
+  }
+
+  .filters__note {
+    font-size: var(--text-xs);
+    color: var(--color-ink-soft);
+  }
+</style>

@@ -1,24 +1,37 @@
 /**
- * Menu filters.
- * - "Made at" chips: one at a time. "All" (or pressing the chosen chip again) shows everything.
- * - 走冰 / No ice (no-progress): hide items that are still in progress
- * - 少甜 / Less sweet (no-placeholder): hide placeholder items, including placeholder books, videos and photos
+ * Filters on the home page.
+ * - Menu: "Made at" chips, one place at a time. "All" (or pressing the chosen chip again) shows everything.
+ * - Drinks: kitchen requests, any combination.
+ *     走冰 / No ice (non-fiction): non-fiction books only
+ *     少甜 / Less sweet (recommended): books I recommend only
  * Choices are remembered for the browser tab.
  */
 const STORAGE_KEY = 'cct-filters';
 
+const FLAGS = ['non-fiction', 'recommended'] as const;
+type Flag = (typeof FLAGS)[number];
+
+/** How each request is described in the "Showing ..." line. */
+const FLAG_TEXT: Record<Flag, string> = {
+  'non-fiction': 'non-fiction',
+  recommended: 'my recommendations',
+};
+
 interface FilterState {
   /** The one chosen "Made at" place, or null for all. */
   made: string | null;
-  flags: string[];
+  flags: Flag[];
 }
+
+const isFlag = (value: unknown): value is Flag => FLAGS.includes(value as Flag);
 
 function load(): FilterState {
   try {
     const parsed = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? '{}') as { made?: unknown; flags?: unknown };
     return {
       made: typeof parsed.made === 'string' && parsed.made ? parsed.made : null,
-      flags: Array.isArray(parsed.flags) ? parsed.flags.filter((flag): flag is string => typeof flag === 'string') : [],
+      // Older visits stored other requests; only today's are kept.
+      flags: Array.isArray(parsed.flags) ? parsed.flags.filter(isFlag) : [],
     };
   } catch {
     return { made: null, flags: [] };
@@ -35,34 +48,27 @@ function save() {
   }
 }
 
-function toggle(list: string[], value: string): string[] {
-  return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
+function setStatus(box: HTMLElement | null, active: boolean, text: string) {
+  if (!box) return;
+  const status = box.querySelector<HTMLElement>('[data-filter-status]');
+  if (status) status.textContent = active ? text : '';
+  box.querySelector<HTMLElement>('[data-filter-clear]')?.toggleAttribute('hidden', !active);
 }
 
-function apply() {
-  const root = document.querySelector<HTMLElement>('[data-filters]');
-  if (!root) return;
+function applyMenu() {
+  const box = document.querySelector<HTMLElement>('[data-filters="menu"]');
+  if (!box) return;
 
   // The "All" chip has an empty value.
-  root.querySelectorAll<HTMLButtonElement>('[data-filter-made]').forEach((button) => {
+  box.querySelectorAll<HTMLButtonElement>('[data-filter-made]').forEach((button) => {
     const value = button.dataset.filterMade ?? '';
     button.setAttribute('aria-pressed', String(value === '' ? state.made === null : state.made === value));
   });
-  root.querySelectorAll<HTMLButtonElement>('[data-filter-flag]').forEach((button) => {
-    button.setAttribute('aria-pressed', String(state.flags.includes(button.dataset.filterFlag ?? '')));
-  });
-
-  const hideInProgress = state.flags.includes('no-progress');
-  const hidePlaceholders = state.flags.includes('no-placeholder');
 
   let total = 0;
   let shown = 0;
-
   document.querySelectorAll<HTMLElement>('[data-card]').forEach((card) => {
-    const visible =
-      (state.made === null || state.made === card.dataset.madeAt) &&
-      !(hideInProgress && card.dataset.status === 'in-progress') &&
-      !(hidePlaceholders && card.dataset.placeholder === 'true');
+    const visible = state.made === null || state.made === card.dataset.madeAt;
     card.hidden = !visible;
 
     // Count each dish once: Today's Sets repeats dishes from the sections below.
@@ -72,21 +78,48 @@ function apply() {
     }
   });
 
-  // Placeholder books, videos, photos and links.
-  document.querySelectorAll<HTMLElement>('[data-placeholder-item]').forEach((item) => {
-    item.hidden = hidePlaceholders;
+  setStatus(box, state.made !== null, `Showing ${shown} of ${total} items.`);
+}
+
+function applyDrinks() {
+  const box = document.querySelector<HTMLElement>('[data-filters="drinks"]');
+  if (!box) return;
+
+  box.querySelectorAll<HTMLButtonElement>('[data-filter-flag]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(state.flags.includes(button.dataset.filterFlag as Flag)));
   });
+
+  const nonFictionOnly = state.flags.includes('non-fiction');
+  const recommendedOnly = state.flags.includes('recommended');
+
+  let total = 0;
+  let shown = 0;
+  document.querySelectorAll<HTMLElement>('[data-drink]').forEach((drink) => {
+    const visible =
+      !(nonFictionOnly && drink.dataset.nonFiction !== 'true') &&
+      !(recommendedOnly && drink.dataset.recommended !== 'true');
+    drink.hidden = !visible;
+    total += 1;
+    if (visible) shown += 1;
+  });
+
+  const chosen = FLAGS.filter((flag) => state.flags.includes(flag)).map((flag) => FLAG_TEXT[flag]);
+  setStatus(
+    box,
+    chosen.length > 0,
+    `Showing ${shown} of ${total} ${total === 1 ? 'drink' : 'drinks'}: ${chosen.join(' and ')}.`,
+  );
+}
+
+function apply() {
+  applyMenu();
+  applyDrinks();
 
   // "Nothing here" notes for groups the filters emptied.
   document.querySelectorAll<HTMLElement>('[data-filter-group]').forEach((group) => {
-    const anyVisible = group.querySelector('[data-card]:not([hidden]), [data-placeholder-item]:not([hidden]), [data-real-item]');
+    const anyVisible = group.querySelector('[data-card]:not([hidden]), [data-drink]:not([hidden])');
     group.querySelector<HTMLElement>('[data-empty]')?.toggleAttribute('hidden', Boolean(anyVisible));
   });
-
-  const active = state.made !== null || state.flags.length > 0;
-  const status = root.querySelector<HTMLElement>('[data-filter-status]');
-  if (status) status.textContent = active ? `Showing ${shown} of ${total} items.` : '';
-  root.querySelector<HTMLElement>('[data-filter-clear]')?.toggleAttribute('hidden', !active);
 }
 
 document.addEventListener('click', (event) => {
@@ -95,13 +128,17 @@ document.addEventListener('click', (event) => {
   if (!button) return;
 
   const made = button.getAttribute('data-filter-made');
+  const flag = button.dataset.filterFlag;
   if (made !== null) {
     // One place at a time. "All", or the chosen place pressed again, clears it.
     state = { ...state, made: made === '' || made === state.made ? null : made };
-  } else if (button.dataset.filterFlag) {
-    state = { ...state, flags: toggle(state.flags, button.dataset.filterFlag) };
+  } else if (isFlag(flag)) {
+    const flags = state.flags.includes(flag) ? state.flags.filter((item) => item !== flag) : [...state.flags, flag];
+    state = { ...state, flags };
+  } else if (button.closest<HTMLElement>('[data-filters]')?.dataset.filters === 'drinks') {
+    state = { ...state, flags: [] };
   } else {
-    state = { made: null, flags: [] };
+    state = { ...state, made: null };
   }
 
   save();

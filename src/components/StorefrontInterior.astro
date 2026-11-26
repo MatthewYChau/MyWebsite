@@ -31,7 +31,7 @@ const viewBox = `0 0 ${ROOM_VIEW.width} ${ROOM_VIEW.height}`;
             shape.kind === 'polygon' ? (
               <polygon class={shape.cls} points={shape.points} />
             ) : (
-              <polyline class={shape.cls} points={shape.points} />
+              <polyline class={shape.cls} points={shape.points} style={shape.width ? `stroke-width: ${shape.width}` : undefined} />
             ),
           )
         }
@@ -134,6 +134,11 @@ const viewBox = `0 0 ${ROOM_VIEW.width} ${ROOM_VIEW.height}`;
   .r-paper-pink { fill: var(--strip-pink); }
   .r-paper-mint { fill: var(--strip-mint); }
   .r-clock { fill: var(--strip-white); stroke: var(--color-ink); stroke-width: 2; }
+  .r-chair { fill: var(--room-wood); }
+  .r-chair-seat { fill: var(--room-leather-light); }
+  .r-chair-edge { fill: var(--room-leather-dark); }
+  .r-foot { fill: var(--room-wood-dark); }
+  .r-leg { fill: none; stroke: var(--room-wood-dark); stroke-linecap: round; }
 
   .r-grout,
   .r-ink,

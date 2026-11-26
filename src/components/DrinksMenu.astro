@@ -11,8 +11,9 @@ const books = await getBooks();
     books.map((book) => (
       <li
         class="drink"
-        data-placeholder-item={book.data.placeholder ? '' : undefined}
-        data-real-item={book.data.placeholder ? undefined : ''}
+        data-drink
+        data-non-fiction={String(book.data.nonFiction)}
+        data-recommended={String(book.data.recommended)}
       >
         <a class="drink__link" href={bookHref(book)}>
           <span class="code-badge">{book.data.code}</span>
@@ -32,7 +33,7 @@ const books = await getBooks();
       </li>
     ))
   }
-  <li class="empty-note" data-empty hidden>No drinks match the filters.</li>
+  <li class="empty-note" data-empty hidden>No drinks match the requests.</li>
 </ol>
 
 <style>

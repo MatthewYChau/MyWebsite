@@ -1,0 +1,159 @@
+/*
+ * Filter boxes: "Made at" above the menu, and the kitchen requests above the drinks.
+ * Shared by MenuFilters.astro and DrinkFilters.astro. The behaviour is in src/scripts/filters.ts.
+ */
+
+.filters {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 2px dashed var(--color-ink-soft);
+  border-radius: var(--radius-md);
+  background: var(--color-mint-soft);
+}
+
+.filters__group {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.filters__label {
+  flex: 0 0 100%;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: var(--space-1) var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+  background: var(--color-yellow-soft);
+}
+
+.chip:active {
+  transform: translateY(1px);
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* a little tighter, so both requests fit on one row on a phone */
+.chip--request {
+  gap: var(--space-1);
+  padding-inline: var(--space-3);
+}
+
+.chip__zh {
+  font-family: var(--font-zh-display);
+  font-weight: 900;
+  font-size: var(--text-md);
+  line-height: 1;
+}
+
+/* English subtitle, always visible */
+.chip__sub {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+/*
+ * Longer explanation under a request. It shows while the pointer is over the chip,
+ * or while the chip has keyboard focus, and goes away as soon as either ends.
+ * A mouse click does not keep it up.
+ */
+.tip {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  z-index: 5;
+  width: max-content;
+  max-width: 100%;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+  pointer-events: none;
+}
+
+.request:has(:focus-visible) .tip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* only on screens with a real pointer: on a phone a tap would leave it stuck open */
+@media (hover: hover) {
+  .request:hover .tip {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+.filters__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.filters__status:has([data-filter-status]:empty) {
+  display: none;
+}
+
+.filters__clear {
+  min-height: var(--tap);
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+/* Wider screens: label beside the chips, and each explanation sits under its own chip. */
+@media (min-width: 40rem) {
+  .filters__label {
+    flex: 0 0 5rem;
+  }
+
+  .request {
+    position: relative;
+  }
+
+  .chip--request {
+    gap: var(--space-2);
+    padding-inline: var(--space-4);
+  }
+
+  .tip {
+    max-width: 20rem;
+  }
+}

@@ -3,6 +3,8 @@ code: B1
 title: PLACEHOLDER Book Title One
 author: PLACEHOLDER Author
 rating: 3
+nonFiction: true
+recommended: true
 pairedDrink:
   zh: 奶茶
   en: Milk tea

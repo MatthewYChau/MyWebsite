@@ -72,6 +72,10 @@ const books = defineCollection({
       }),
       dateRead: z.coerce.date(),
       cover: image().nullish(),
+      /** 走冰 No ice on the drinks shows only books with nonFiction: true */
+      nonFiction: z.boolean().default(false),
+      /** 少甜 Less sweet on the drinks shows only books with recommended: true */
+      recommended: z.boolean().default(false),
       priority: z.number().default(99),
       placeholder: z.boolean().default(false),
     }),

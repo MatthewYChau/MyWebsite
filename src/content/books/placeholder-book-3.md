@@ -2,7 +2,9 @@
 code: B3
 title: PLACEHOLDER Book Title Three
 author: PLACEHOLDER Author
-rating: 3
+rating: 5
+nonFiction: false
+recommended: true
 pairedDrink:
   zh: 鴛鴦
   en: Yuenyeung (coffee with milk tea)

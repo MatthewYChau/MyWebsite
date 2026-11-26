@@ -3,7 +3,7 @@
  * The door, a scroll, or a key press plays the way in (about 3.5 seconds, timed in
  * Storefront.astro). "Skip", Escape, or a click during the animation goes straight in.
  * Either way the choice is remembered in localStorage, so returning visitors start
- * at the menu.
+ * at the menu. "Step back outside" under the shop sign shows it again on purpose.
  */
 const STORAGE_KEY = 'cct-entered';
 /** Safety net in case the closing animation never reports back. */
@@ -91,6 +91,15 @@ function setup() {
 
   storefront.querySelector<HTMLElement>('[data-storefront-door]')?.focus({ preventScroll: true });
 }
+
+/** "Step back outside" under the shop sign: show the storefront again and play the way in from the start. */
+document.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element) || !event.target.closest('[data-storefront-replay]')) return;
+  if (!document.querySelector('[data-storefront-root]')) return;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  document.documentElement.dataset.storefront = 'show';
+  setup();
+});
 
 document.addEventListener('astro:page-load', setup);
 

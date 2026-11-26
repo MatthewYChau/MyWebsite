@@ -6,7 +6,9 @@
 code: B9 # menu number, B for drinks
 title: Real Book Title
 author: Author Name
-rating: 4 # 1 to 5
+rating: 4 # 1 to 5, shown as a sugar level (sugar cubes)
+nonFiction: true # true or false. 走冰 No ice shows non-fiction only
+recommended: true # true or false. 少甜 Less sweet shows your recommendations only
 pairedDrink:
   zh: 好立克 # the drink in Traditional Chinese. Others: 奶茶, 檸檬茶, 鴛鴦, 阿華田, 凍檸樂
   en: Horlicks # the same drink in English

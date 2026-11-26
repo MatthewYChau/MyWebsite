@@ -7,7 +7,6 @@ import { Image } from 'astro:assets';
 import { projectHref, type Project } from '../lib/content';
 import OrderCheck from './OrderCheck.astro';
 import SpiceLevel from './SpiceLevel.astro';
-import VeganLeaf from './VeganLeaf.astro';
 
 interface Props {
   project: Project;
@@ -92,7 +91,6 @@ const showMedia = variant === 'large' && cover;
 
     <footer class="card__foot">
       <p class="card__flags">
-        {data.status === 'in-progress' && <VeganLeaf />}
         {data.placeholder && <span class="placeholder-badge">PLACEHOLDER</span>}
       </p>
       <OrderCheck id={project.id} name={data.name} />
