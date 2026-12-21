@@ -1,5 +1,5 @@
 ---
-code: S9
+code: S8
 name: ASHRAE Future Energy Innovators Competition
 section: sides
 madeAt: Personal
@@ -11,7 +11,7 @@ tags:
 prepTime: '2024'
 spice: 3
 status: done
-priority: 9
+priority: 8
 featured: false
 images:
   - src: ../../assets/placeholders/placeholder-b.png

@@ -1,5 +1,5 @@
 ---
-code: S8
+code: S7
 name: Junior Design Challenge
 section: sides
 madeAt: Personal
@@ -11,7 +11,7 @@ tags:
 prepTime: Nov 2022
 spice: 2
 status: done
-priority: 8
+priority: 7
 featured: false
 images:
   - src: ../../assets/placeholders/placeholder-a.png

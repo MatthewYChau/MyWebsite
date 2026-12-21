@@ -1,5 +1,5 @@
 ---
-code: S10
+code: S9
 name: Desk Pinball Machine
 section: sides
 madeAt: The STEAM Project
@@ -11,7 +11,7 @@ tags:
 prepTime: Sep 2021 – Jan 2022
 spice: 2
 status: done
-priority: 10
+priority: 9
 featured: false
 images:
   - src: ../../assets/placeholders/placeholder-c.png
