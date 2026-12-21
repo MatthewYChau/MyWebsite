@@ -27,10 +27,6 @@ A prototype plant feeder with a moisture-detection system and a water dispenser.
 
 I wrote Arduino code and designed the circuit with peers.
 
-## Process
-
-> TODO: describe the sensor, the dispenser and how the code decides when to water.
-
 ## Results
 
 - A prototype with moisture detection and a water dispenser

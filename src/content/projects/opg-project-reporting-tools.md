@@ -32,14 +32,6 @@ During my co-op at Ontario Power Generation (OPG), I built reporting tools for p
 
 I built the dashboards and automations, which streamlined reporting and reduced manual tracking.
 
-> TODO: say who asked for these tools and who you worked with to build them.
-
-## Process
-
-> TODO: describe one dashboard and one automation. For each: the problem, what you built, and how people used it. Do not name internal systems unless OPG is fine with it.
-
 ## Results
 
 - Used by 30+ projects across 3 departments
-
-> TODO: add time saved or other outcomes if you can share them.

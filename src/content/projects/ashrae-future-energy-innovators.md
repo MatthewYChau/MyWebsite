@@ -27,8 +27,6 @@ A competition where I teamed with 2 PhD students to find issues in an HVAC syste
 
 We divided the work by specialty.
 
-> TODO: say which part of the analysis or modelling was yours.
-
 ## Process
 
 - Analyzed issues in the HVAC system

@@ -27,14 +27,6 @@ As an undergraduate research assistant at Toronto Metropolitan University, I hel
 
 I helped design and implement the model as part of a research team.
 
-> TODO: list the parts you worked on yourself (data preparation, model design, testing, reporting).
-
 ## Process
 
 Weather data was used to improve the model's accuracy.
-
-> TODO: describe the data you used and the kind of model the team chose.
-
-## Results
-
-> TODO: add what the model showed or how the TRCA used it, if you can share it.

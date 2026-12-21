@@ -32,9 +32,3 @@ I designed the three iterations, worked out the theoretical physics of the task 
 - Calculated the theoretical physics of the task
 - Designed three iterations in SolidWorks
 - Built a design evaluation matrix
-
-> TODO: say what changed between iterations and what the matrix scored.
-
-## Results
-
-> TODO: say which design was chosen and how it performed.

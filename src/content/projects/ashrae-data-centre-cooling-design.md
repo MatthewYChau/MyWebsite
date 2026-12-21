@@ -31,8 +31,6 @@ As Co-President of ASHRAE TMU, I:
 - Plan workshops, field trips and speaker events
 - Recruit and interview for Membership Lead, VP Operations and Website Team positions
 
-> TODO: describe your part in the competition design.
-
 ## Process
 
 Outreach the branch is planning:
@@ -40,9 +38,3 @@ Outreach the branch is planning:
 - A résumé and interview workshop
 - Field trips to data centres and the TRCA house
 - Industry speaker sessions and hands-on HVAC software workshops
-
-> TODO: describe the competition brief and the cooling approach the team is working on.
-
-## Results
-
-> TODO: this one is still in progress. Add results once the competition is done.

@@ -27,15 +27,7 @@ A research study of the West5 Smart Solar Community in London, Ontario. I analyz
 
 I did the energy-use analysis in Excel and authored the research paper.
 
-> TODO: name your supervisor or research group if you want to credit them.
-
-## Process
-
-> TODO: describe the data set, how you compared the five building types, and how you looked at weather effects.
-
 ## Results
 
 - A 17-page research paper on weather effects on appliance efficiency and household energy use
 - An Undergraduate Research Award for research on residential energy consumption
-
-> TODO: add the main findings and a link to the paper if it is public.

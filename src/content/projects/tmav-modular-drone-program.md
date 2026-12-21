@@ -26,8 +26,6 @@ placeholder: false
 
 Toronto Metropolitan Aerial Vehicles (TMAV) is a student drone team of 100+ members at Toronto Metropolitan University. As Captain, I led the team's pivot from competition-only work to a long-term goal: a modular drone.
 
-> TODO: explain in a sentence or two what "modular" means for this drone and why the team made the change.
-
 ## My Role
 
 As Captain, I:
@@ -47,10 +45,6 @@ Before that, I was Project Management Lead, Design and Compliance Lead, and a Te
 - I am building TMAV Hub, a Firebase web app for assigning and tracking team tasks
 - The team is registered for the AEAC student drone competition, and I have contacted an outside manufacturer about producing drone parts
 
-> TODO: describe how new members are trained and how the drone design is moving along.
-
 ## Results
 
 - 4th of 69 teams at the international SUAS competition, while I was Project Management Lead
-
-> TODO: add build milestones for the modular drone.

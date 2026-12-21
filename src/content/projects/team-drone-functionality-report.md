@@ -26,10 +26,6 @@ A report analyzing team drone functionality.
 
 I wrote the report.
 
-## Process
-
-> TODO: say who the report was for and what it analyzed.
-
 ## Results
 
 - Ranked in the top 10 in Canada

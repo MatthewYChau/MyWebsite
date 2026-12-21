@@ -23,10 +23,6 @@ placeholder: false
 
 This site is my portfolio. It is themed as a Hong Kong cha chaan teng (茶餐廳). Each project is an item on the menu. Visitors can tick items on a paper order slip, check out and get a receipt.
 
-## My Role
-
-> TODO: describe how you built it: what you planned, what you wrote yourself and what tools you used.
-
 ## Process
 
 - Built with Astro as a static site
@@ -34,7 +30,3 @@ This site is my portfolio. It is themed as a Hong Kong cha chaan teng (茶餐廳
 - Hand-written CSS with design tokens, no CSS framework
 - The order slip and photo lightbox are small React islands
 - Hosted on Cloudflare Pages
-
-## Results
-
-> TODO: add a note once the site is live, and anything you learned along the way.

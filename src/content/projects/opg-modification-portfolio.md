@@ -37,13 +37,7 @@ As Modification Team Lead, I:
 - Coordinated vendor contracting and on-site installation
 - Maintained modification and configuration management records
 
-## Process
-
-> TODO: walk through how one modification moved from request to close-out. Mention the engineering change control steps and who you worked with.
-
 ## Results
 
 - 5 projects
 - 3 department-wide recognitions
-
-> TODO: add the portfolio value and what the recognitions were for, once you have checked what can be public.

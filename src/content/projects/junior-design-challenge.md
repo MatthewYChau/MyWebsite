@@ -27,10 +27,6 @@ The Junior Design Challenge at the Metropolitan Engineering Competition had a gr
 
 I led the team.
 
-## Process
-
-> TODO: describe the brief, the materials and how the compactor worked.
-
 ## Results
 
 - 2nd of 50+ competitors in the Junior Division

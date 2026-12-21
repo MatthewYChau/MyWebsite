@@ -32,7 +32,3 @@ I led the team, ran weekly meetings and assigned tasks.
 - Researched user demographics, human factors and accessibility
 - Designed the stroller in SolidWorks
 - Documented design issues and assembled the product
-
-## Results
-
-> TODO: describe the final design and what the research changed about it.
