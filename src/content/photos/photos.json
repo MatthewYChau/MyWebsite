@@ -1,50 +1,114 @@
 [
   {
-    "file": "photo-1.png",
-    "caption": "PLACEHOLDER photo 1",
-    "location": "PLACEHOLDER location",
-    "date": "2026-01-01",
+    "file": "field-lights-at-sunset.jpg",
+    "caption": "Field lights at sunset",
     "featured": true,
-    "placeholder": true
+    "placeholder": false
   },
   {
-    "file": "photo-2.png",
-    "caption": "PLACEHOLDER photo 2",
-    "location": "PLACEHOLDER location",
-    "date": "2026-01-02",
-    "featured": true,
-    "placeholder": true
+    "file": "looking-up-a-tree-trunk.jpg",
+    "caption": "Looking up a tree trunk",
+    "featured": false,
+    "placeholder": false
   },
   {
-    "file": "photo-3.png",
-    "caption": "PLACEHOLDER photo 3",
-    "location": "PLACEHOLDER location",
-    "date": "2026-01-03",
+    "file": "one-yellow-leaf.jpg",
+    "caption": "One yellow leaf",
     "featured": true,
-    "placeholder": true
+    "placeholder": false
   },
   {
-    "file": "photo-4.png",
-    "caption": "PLACEHOLDER photo 4",
-    "location": "PLACEHOLDER location",
-    "date": "2026-01-04",
-    "featured": true,
-    "placeholder": true
+    "file": "orange-needles.jpg",
+    "caption": "Needles turning orange",
+    "featured": false,
+    "placeholder": false
   },
   {
-    "file": "photo-5.png",
-    "caption": "PLACEHOLDER photo 5",
-    "location": "PLACEHOLDER location",
-    "date": "2026-01-05",
+    "file": "front-street-at-night.jpg",
+    "caption": "Front Street at night",
+    "location": "Toronto",
     "featured": true,
-    "placeholder": true
+    "placeholder": false
   },
   {
-    "file": "photo-6.png",
-    "caption": "PLACEHOLDER photo 6",
-    "location": "PLACEHOLDER location",
-    "date": "2026-01-06",
+    "file": "lantern-and-evening-light.jpg",
+    "caption": "Lantern and evening light",
+    "location": "Union Station, Toronto",
+    "featured": false,
+    "placeholder": false
+  },
+  {
+    "file": "greenhouse-statue.jpg",
+    "caption": "Statue in the greenhouse",
+    "location": "Allan Gardens, Toronto",
+    "featured": false,
+    "placeholder": false
+  },
+  {
+    "file": "greenhouse-path.jpg",
+    "caption": "Greenhouse path",
+    "location": "Allan Gardens, Toronto",
+    "featured": false,
+    "placeholder": false
+  },
+  {
+    "file": "greenhouse-dome.jpg",
+    "caption": "Under the greenhouse dome",
+    "location": "Allan Gardens, Toronto",
     "featured": true,
-    "placeholder": true
+    "placeholder": false
+  },
+  {
+    "file": "downtown-skyline.jpg",
+    "caption": "Downtown skyline",
+    "location": "Toronto",
+    "featured": false,
+    "placeholder": false
+  },
+  {
+    "file": "half-moon-at-dusk.jpg",
+    "caption": "Half moon at dusk",
+    "location": "Toronto",
+    "featured": false,
+    "placeholder": false
+  },
+  {
+    "file": "neon-shopping-carts.jpg",
+    "caption": "Neon shopping carts",
+    "featured": true,
+    "placeholder": false
+  },
+  {
+    "file": "hot-dog-cart-at-night.jpg",
+    "caption": "Hot dog cart at night",
+    "featured": false,
+    "placeholder": false
+  },
+  {
+    "file": "station-columns-at-night.jpg",
+    "caption": "Columns at night",
+    "location": "Union Station, Toronto",
+    "featured": false,
+    "placeholder": false
+  },
+  {
+    "file": "atrium-skylight.jpg",
+    "caption": "Atrium skylight",
+    "featured": true,
+    "placeholder": false
+  },
+  {
+    "file": "cn-tower-between-gables.jpg",
+    "caption": "CN Tower between two gables",
+    "location": "Toronto",
+    "featured": false,
+    "placeholder": false
+  },
+  {
+    "file": "half-moon-after-dusk.jpg",
+    "caption": "Half moon after dusk",
+    "location": "Toronto",
+    "featured": false,
+    "placeholder": false
   }
 ]

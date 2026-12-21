@@ -6,8 +6,8 @@ export interface LightboxPhoto {
   width: number;
   height: number;
   caption: string;
-  location: string;
-  date: string;
+  location?: string;
+  date?: string;
 }
 
 interface Props {
@@ -98,9 +98,9 @@ export default function Lightbox({ photos }: Props) {
             />
             <figcaption className="lightbox__caption">
               <span className="lightbox__text">{photo.caption}</span>
-              <span className="lightbox__meta">
-                {photo.location} · {photo.date}
-              </span>
+              {(photo.location || photo.date) && (
+                <span className="lightbox__meta">{[photo.location, photo.date].filter(Boolean).join(' · ')}</span>
+              )}
               <span className="lightbox__count" aria-live="polite">
                 Photo {index + 1} of {photos.length}
               </span>

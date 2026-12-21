@@ -17,7 +17,7 @@ interface Props {
 const { photo, index, href, square = false, sizes, lightboxIndex } = Astro.props;
 const tilts = [-2.5, 1.5, -1, 2, -1.5, 2.5, -2, 1];
 const tilt = tilts[index % tilts.length];
-const label = `${photo.caption}, ${photo.location}`;
+const label = [photo.caption, photo.location].filter(Boolean).join(', ');
 ---
 
 <a

@@ -120,8 +120,8 @@ export interface Photo {
   id: string;
   image: ImageMetadata;
   caption: string;
-  location: string;
-  date: Date;
+  location?: string;
+  date?: Date;
   featured: boolean;
   placeholder: boolean;
 }

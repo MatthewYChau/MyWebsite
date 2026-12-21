@@ -18,7 +18,7 @@ const large = await Promise.all(
       height: Number(image.attributes.height),
       caption: photo.caption,
       location: photo.location,
-      date: formatDate(photo.date),
+      date: photo.date && formatDate(photo.date),
     };
   }),
 );

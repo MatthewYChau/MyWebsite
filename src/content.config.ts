@@ -99,8 +99,8 @@ const photos = defineCollection({
     /** Image file name inside src/content/photos */
     file: z.string().min(1),
     caption: z.string().min(1),
-    location: z.string().min(1),
-    date: z.coerce.date(),
+    location: z.string().min(1).optional(),
+    date: z.coerce.date().optional(),
     featured: z.boolean().default(false),
     placeholder: z.boolean().default(false),
     order: z.number(),

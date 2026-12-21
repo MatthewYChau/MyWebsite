@@ -103,6 +103,8 @@ Videos are sorted by `date`, newest first.
 }
 ```
 
+`location` and `date` are optional. Leave either one out if you don't know it.
+
 Photos show in the order they are written in the file. `featured: true` also puts the photo in the strip on the menu page (the first 6 featured photos are used).
 
 ## Change featured items and sort order
@@ -132,7 +134,6 @@ What is a placeholder right now:
 - **Project images:** every project uses gray images from `src/assets/placeholders/`.
 - **Books:** all 3
 - **Videos:** both
-- **Photos:** all 6
 - **Socials:** GitHub, Instagram and YouTube in `src/data/socials.json`
 - **Resume:** `public/resume.pdf`
 - **About page:** one TODO in the bio
