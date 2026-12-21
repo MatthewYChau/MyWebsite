@@ -54,12 +54,16 @@ const { Content } = await render(book);
       </div>
 
       <dl class="ticket__rows">
-        <div>
-          <dt>Read</dt>
-          <dd>
-            <time datetime={data.dateRead.toISOString().slice(0, 10)}>{formatMonth(data.dateRead)}</time>
-          </dd>
-        </div>
+        {
+          data.dateRead && (
+            <div>
+              <dt>Read</dt>
+              <dd>
+                <time datetime={data.dateRead.toISOString().slice(0, 10)}>{formatMonth(data.dateRead)}</time>
+              </dd>
+            </div>
+          )
+        }
         <div>
           <dt>Sugar level</dt>
           <dd>

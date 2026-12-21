@@ -65,12 +65,15 @@ const books = defineCollection({
       code: z.string().regex(/^B\d+$/, { error: 'code must look like B1' }),
       title: z.string().min(1),
       author: z.string().min(1),
-      rating: z.number().int().min(1).max(5),
+      /** 1 to 5 in half steps. Leave empty while reading: true */
+      rating: z.number().min(1).max(5).multipleOf(0.5).nullish(),
+      /** true while you are still reading it: shows "Now brewing" in place of a rating */
+      reading: z.boolean().default(false),
       pairedDrink: z.object({
         zh: z.string().min(1),
         en: z.string().min(1),
       }),
-      dateRead: z.coerce.date(),
+      dateRead: z.coerce.date().nullish(),
       cover: image().nullish(),
       /** 走冰 No ice on the drinks shows only books with nonFiction: true */
       nonFiction: z.boolean().default(false),
@@ -78,6 +81,10 @@ const books = defineCollection({
       recommended: z.boolean().default(false),
       priority: z.number().default(99),
       placeholder: z.boolean().default(false),
+    })
+    .refine((data) => data.reading || data.rating != null, {
+      error: 'rating is needed unless reading: true',
+      path: ['rating'],
     }),
 });
 

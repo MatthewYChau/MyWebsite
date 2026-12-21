@@ -1,29 +1,43 @@
 ---
 /**
  * A book rating shown as a sugar level: 1 to 5 sugar cubes, like ordering a drink
- * with more or less sugar. The number comes from "rating" in each book file.
+ * with more or less sugar. The number comes from "rating" in each book file, in half steps.
+ * With no value (a book still being read) it shows a "Now brewing" tag instead.
  */
 interface Props {
-  value: number;
+  value?: number | null;
   max?: number;
 }
 
 const { value, max = 5 } = Astro.props;
-const cubes = Array.from({ length: max }, (_, index) => index < value);
+const cubes = Array.from({ length: max }, (_, index) =>
+  value == null ? 'off' : value >= index + 1 ? 'on' : value >= index + 0.5 ? 'half' : 'off',
+);
 const label = `Sugar level ${value} of ${max}`;
 ---
 
-<span class="rating" role="img" aria-label={label} title={label}>
-  {
-    cubes.map((on) => (
-      <svg class:list={['rating__cube', { 'is-on': on }]} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path class="rating__left" d="M4 8l8 4.5V21l-8-4.5z" />
-        <path class="rating__right" d="M20 8l-8 4.5V21l8-4.5z" />
-        <path class="rating__top" d="M12 3.5L20 8l-8 4.5L4 8z" />
-      </svg>
-    ))
-  }
-</span>
+{
+  value == null ? (
+    <span class="rating rating--brewing">Now brewing</span>
+  ) : (
+    <span class="rating" role="img" aria-label={label} title={label}>
+      {cubes.map((state) => (
+        <svg class:list={['rating__cube', `is-${state}`]} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <g class="rating__outline">
+            <path d="M4 8l8 4.5V21l-8-4.5z" />
+            <path d="M20 8l-8 4.5V21l8-4.5z" />
+            <path d="M12 3.5L20 8l-8 4.5L4 8z" />
+          </g>
+          <g class="rating__fill">
+            <path class="rating__left" d="M4 8l8 4.5V21l-8-4.5z" />
+            <path class="rating__right" d="M20 8l-8 4.5V21l8-4.5z" />
+            <path class="rating__top" d="M12 3.5L20 8l-8 4.5L4 8z" />
+          </g>
+        </svg>
+      ))}
+    </span>
+  )
+}
 
 <style>
   .rating {
@@ -45,27 +59,47 @@ const label = `Sugar level ${value} of ${max}`;
   }
 
   /* an empty place: just a faint dashed outline */
-  .rating__cube:not(.is-on) path {
+  .rating__outline path {
     fill: none;
     stroke: var(--color-ink-soft);
     stroke-dasharray: 2 2;
     opacity: 0.5;
   }
 
+  .rating__cube.is-on .rating__outline,
+  .rating__cube.is-off .rating__fill {
+    display: none;
+  }
+
+  /* half a cube: only the left half is filled */
+  .rating__cube.is-half .rating__fill {
+    clip-path: inset(0 50% 0 0);
+  }
+
   /* a sugar cube: white top, shaded sides */
-  .rating__cube.is-on path {
+  .rating__fill path {
     stroke: var(--color-ink);
   }
 
-  .rating__cube.is-on .rating__top {
+  .rating__top {
     fill: #fff;
   }
 
-  .rating__cube.is-on .rating__left {
+  .rating__left {
     fill: var(--color-paper-shade);
   }
 
-  .rating__cube.is-on .rating__right {
+  .rating__right {
     fill: var(--color-grout);
+  }
+
+  .rating--brewing {
+    padding: 0.15em 0.5em;
+    border: 1.5px dashed var(--color-red);
+    border-radius: var(--radius-sm);
+    color: var(--color-red);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    text-transform: uppercase;
   }
 </style>

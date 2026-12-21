@@ -88,8 +88,13 @@ export async function getBooks(): Promise<Book[]> {
     'Menu code',
     books.map((b) => ({ value: b.data.code, file: `books/${b.id}.md` })),
   );
+  // Highest rating first; books still being read go last.
+  const score = (b: Book) => (b.data.reading ? -1 : (b.data.rating ?? 0));
   return books.sort(
-    (a, b) => a.data.priority - b.data.priority || a.data.code.localeCompare(b.data.code, 'en', { numeric: true }),
+    (a, b) =>
+      score(b) - score(a) ||
+      a.data.priority - b.data.priority ||
+      a.data.code.localeCompare(b.data.code, 'en', { numeric: true }),
   );
 }
 
