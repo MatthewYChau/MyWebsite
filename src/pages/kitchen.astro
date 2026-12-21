@@ -1,21 +1,25 @@
 ---
 /** Open Kitchen: every video, newest first. */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import KitchenClosed from '../components/KitchenClosed.astro';
 import VideoCard from '../components/VideoCard.astro';
-import { getVideos } from '../lib/content';
+import { getVideos, isKitchenOpen } from '../lib/content';
 
-const videos = await getVideos();
+const kitchenOpen = await isKitchenOpen();
+const videos = (await getVideos()).filter((video) => !video.data.placeholder);
 ---
 
 <BaseLayout title="Open Kitchen" description="Videos by Matthew Chau: builds, tests and behind the scenes.">
   <div class="wrap">
     <header class="page-head">
       <h1>Open Kitchen</h1>
-      <p>All my videos, newest first. Nothing loads from YouTube until you press play.</p>
+      {kitchenOpen && <p>All my videos, newest first. Nothing loads from YouTube until you press play.</p>}
     </header>
 
     {
-      videos.length > 0 ? (
+      !kitchenOpen ? (
+        <KitchenClosed />
+      ) : videos.length > 0 ? (
         <div class="kitchen">
           {videos.map((video) => <VideoCard video={video} heading="h2" />)}
         </div>

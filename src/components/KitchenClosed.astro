@@ -1,0 +1,57 @@
+---
+/** The kitchen hatch, taped off until real videos are added. */
+import ConstructionTape from './ConstructionTape.astro';
+---
+
+<div class="closed">
+  <div class="closed__hatch">
+    <p class="closed__zh" lang="zh-Hant">裝修中</p>
+    <p class="closed__msg">The kitchen is closed for now. Videos are on the way.</p>
+  </div>
+  <ConstructionTape class="closed__tape closed__tape--a" tilt={-4} />
+  <ConstructionTape class="closed__tape closed__tape--b" text="Kitchen closed · Videos coming soon" tilt={3} />
+</div>
+
+<style>
+  .closed {
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-6) var(--space-4);
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    background:
+      linear-gradient(rgb(27 23 20 / 0.82), rgb(27 23 20 / 0.9)),
+      repeating-linear-gradient(90deg, var(--color-paper-shade) 0 2px, transparent 2px 3rem);
+    color: var(--color-paper);
+    text-align: center;
+  }
+
+  .closed__hatch {
+    display: grid;
+    gap: var(--space-2);
+    min-height: 16rem;
+    place-content: center;
+  }
+
+  .closed__zh {
+    font-family: var(--font-zh-display);
+    font-weight: 900;
+    font-size: var(--text-2xl);
+    color: var(--color-yellow);
+  }
+
+  .closed :global(.closed__tape) {
+    position: absolute;
+    left: -5%;
+    right: -5%;
+    font-size: var(--text-sm);
+  }
+
+  .closed :global(.closed__tape--a) {
+    top: 10%;
+  }
+
+  .closed :global(.closed__tape--b) {
+    bottom: 10%;
+  }
+</style>

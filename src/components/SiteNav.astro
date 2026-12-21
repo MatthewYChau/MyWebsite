@@ -1,4 +1,8 @@
 ---
+import ConstructionTape from './ConstructionTape.astro';
+import { isKitchenOpen } from '../lib/content';
+
+const kitchenOpen = await isKitchenOpen();
 const links = [
   { href: '/', label: 'Order' },
   { href: '/menu/', label: 'Full menu' },
@@ -21,13 +25,23 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     <nav aria-label="Main">
       <ul class="nav__links">
         {
-          links.map((link) => (
-            <li>
-              <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
-                {link.label}
-              </a>
-            </li>
-          ))
+          links.map((link) =>
+            link.href === '/kitchen/' && !kitchenOpen ? (
+              <li>
+                <span class="nav__closed" title="The kitchen opens once videos are up">
+                  {link.label}
+                  <span class="visually-hidden">(closed until videos are added)</span>
+                  <ConstructionTape class="nav__tape" text="Keep out" tilt={-4} />
+                </span>
+              </li>
+            ) : (
+              <li>
+                <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+                  {link.label}
+                </a>
+              </li>
+            ),
+          )
         }
       </ul>
     </nav>
@@ -93,7 +107,8 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     margin-inline: calc(var(--space-2) * -1);
   }
 
-  .nav__links a {
+  .nav__links a,
+  .nav__closed {
     display: inline-flex;
     align-items: center;
     min-height: var(--tap);
@@ -103,6 +118,27 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     text-decoration: none;
     border-bottom: 3px solid transparent;
     transition: border-color var(--dur-fast) var(--ease-out);
+  }
+
+  /* the taped-off kitchen tab: greyed out, with tape across it */
+  .nav__closed {
+    position: relative;
+    color: var(--color-ink-soft);
+    cursor: not-allowed;
+    padding-bottom: 0.15rem;
+  }
+
+  .nav__closed :global(.nav__tape) {
+    position: absolute;
+    top: 50%;
+    left: -0.5rem;
+    right: -0.5rem;
+    margin-top: -0.05rem;
+    font-size: 0.42rem;
+  }
+
+  .nav__closed :global(.nav__tape .tape__text) {
+    padding: 0.4em 0 0.3em;
   }
 
   .nav__links a:hover {
@@ -119,7 +155,8 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       gap: 0 var(--space-3);
     }
 
-    .nav__links a {
+    .nav__links a,
+    .nav__closed {
       font-size: var(--text-base);
     }
   }

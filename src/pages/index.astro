@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DrinkFilters from '../components/DrinkFilters.astro';
 import DrinksMenu from '../components/DrinksMenu.astro';
+import KitchenClosed from '../components/KitchenClosed.astro';
 import MenuFilters from '../components/MenuFilters.astro';
 import MenuLegend from '../components/MenuLegend.astro';
 import OrderSlipMount from '../components/OrderSlipMount.astro';
@@ -18,6 +19,7 @@ import {
   getPhotos,
   getProjectsBySection,
   getVideos,
+  isKitchenOpen,
   SECTION_META,
   SECTION_ORDER,
 } from '../lib/content';
@@ -25,7 +27,8 @@ import {
 const featured = await getFeatured();
 const bySection = await getProjectsBySection();
 const featuredPhotos = (await getPhotos()).filter((photo) => photo.featured).slice(0, 6);
-const latestVideos = (await getVideos()).slice(0, 2);
+const kitchenOpen = await isKitchenOpen();
+const latestVideos = (await getVideos()).filter((video) => !video.data.placeholder).slice(0, 2);
 
 /** Card size per section: medium for mains and desserts, compact for sides. */
 const variantFor = { mains: 'medium', sides: 'compact', desserts: 'medium' } as const;
@@ -117,11 +120,17 @@ const variantFor = { mains: 'medium', sides: 'compact', desserts: 'medium' } as 
 
   <section class="wrap section" aria-labelledby="kitchen-title">
     <SectionHeader id="kitchen-title" en="Open Kitchen" note="Latest videos" plate>
-      <a class="section-head__more" href="/kitchen/">Watch all videos</a>
+      {kitchenOpen && <a class="section-head__more" href="/kitchen/">Watch all videos</a>}
     </SectionHeader>
-    <div class="video-grid">
-      {latestVideos.map((video) => <VideoCard video={video} heading="h3" />)}
-    </div>
+    {
+      kitchenOpen ? (
+        <div class="video-grid">
+          {latestVideos.map((video) => <VideoCard video={video} heading="h3" />)}
+        </div>
+      ) : (
+        <KitchenClosed />
+      )
+    }
   </section>
 
   <section class="wrap section" aria-labelledby="takeout-title">

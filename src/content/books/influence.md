@@ -1,5 +1,5 @@
 ---
-code: B1
+code: B2
 title: 'Influence: The Psychology of Persuasion'
 author: Robert B. Cialdini
 rating: 4.5
@@ -8,5 +8,5 @@ recommended: true
 pairedDrink:
   zh: 鴛鴦
   en: Yuenyeung
-priority: 1
+priority: 2
 ---

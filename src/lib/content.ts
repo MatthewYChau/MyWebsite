@@ -98,6 +98,11 @@ export async function getBooks(): Promise<Book[]> {
   );
 }
 
+/** The kitchen stays taped off until there is at least one real (non-placeholder) video. */
+export async function isKitchenOpen(): Promise<boolean> {
+  return (await getCollection('videos')).some((video) => !video.data.placeholder);
+}
+
 /** Videos, newest first. Fails the build if relatedProject names a project that does not exist. */
 export async function getVideos(): Promise<(Video & { related?: Project })[]> {
   const [videos, projects] = await Promise.all([getCollection('videos'), getProjects()]);
