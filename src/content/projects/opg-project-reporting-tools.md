@@ -7,6 +7,7 @@ description: Built dashboards and automations used by 30+ projects across 3 depa
 tags:
   - Power BI
   - Power Automate
+  - Power Apps
   - Python
   - Excel
 prepTime: co-op
@@ -25,11 +26,11 @@ placeholder: false
 
 ## Overview
 
-During my co-op at Ontario Power Generation (OPG), I built reporting tools for project teams: dashboards and automations made with Power BI, Power Automate, Python and Excel. They are used by 30+ projects across 3 departments.
+During my co-op at Ontario Power Generation (OPG), I built reporting tools for project teams: dashboards and automations made with Power BI, Power Automate, Power Apps, Python and Excel. They are used by 30+ projects across 3 departments.
 
 ## My Role
 
-I built the dashboards and automations.
+I built the dashboards and automations, which streamlined reporting and reduced manual tracking.
 
 > TODO: say who asked for these tools and who you worked with to build them.
 

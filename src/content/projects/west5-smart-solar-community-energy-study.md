@@ -21,7 +21,7 @@ placeholder: false
 
 ## Overview
 
-A research study of the West5 Smart Solar Community. I analyzed energy use across five building types and wrote a research paper on how weather affects appliance efficiency.
+A research study of the West5 Smart Solar Community in London, Ontario. I analyzed energy use across five building types and wrote a 17-page research paper on how weather affects appliance efficiency and household energy use.
 
 ## My Role
 
@@ -35,6 +35,7 @@ I did the energy-use analysis in Excel and authored the research paper.
 
 ## Results
 
-- A research paper on weather effects on appliance efficiency
+- A 17-page research paper on weather effects on appliance efficiency and household energy use
+- An Undergraduate Research Award for research on residential energy consumption
 
 > TODO: add the main findings and a link to the paper if it is public.

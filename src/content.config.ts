@@ -10,7 +10,7 @@ import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /** The only values allowed for "Made at". Add a new one here first. */
-export const MADE_AT = ['OPG', 'TMU Research', 'TMAV', 'ASHRAE TMU', 'Personal'] as const;
+export const MADE_AT = ['OPG', 'TMU Research', 'TMAV', 'ASHRAE TMU', 'The STEAM Project', 'Personal'] as const;
 
 export const SECTIONS = ['mains', 'sides', 'desserts'] as const;
 
@@ -136,15 +136,17 @@ const timeline = defineCollection({
     start: z.string().min(1),
     end: z.string().min(1),
     summary: z.string().min(1),
+    /** Short points shown as a list under the summary */
+    highlights: z.array(z.string().min(1)).default([]),
     order: z.number(),
   }),
 });
 
-/** Education, skills and certifications for the résumé page. Work history comes from the timeline. */
+/** Education, awards, skills and certifications for the résumé page. Work history comes from the timeline. */
 const resume = defineCollection({
   loader: file('src/data/resume.json', { parser: jsonArray() }),
   schema: z.object({
-    section: z.enum(['education', 'skills', 'certifications']),
+    section: z.enum(['education', 'awards', 'skills', 'certifications']),
     title: z.string().min(1),
     place: z.string().nullish(),
     dates: z.string().nullish(),

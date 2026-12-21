@@ -46,7 +46,8 @@ npm install astro@latest
 - `src/content/photos/` photo files plus `photos.json`
 - `src/data/socials.json` links on the takeout flyer
 - `src/data/specials.json` paper strips on the wall ("what I'm working on now")
-- `src/data/timeline.json` work timeline on the About page
+- `src/data/timeline.json` work history on the About and Résumé pages. `highlights` is an optional list of short points.
+- `src/data/resume.json` education, awards, skills and certifications on the Résumé page
 - `src/pages/about.astro` the bio text
 - `src/components/ShopSign.astro` name, tagline and "opening hours" line
 - `src/styles/tokens.css` every colour, font, spacing step and radius
@@ -68,7 +69,7 @@ Each folder has a `TEMPLATE.md`. Copy it, rename the copy, and fill it in. The t
 3. Pick a `code` that is not used yet (M for mains, S for sides, D for desserts). The build fails if two projects share a code.
 4. Write the body under the four headings: Overview, My Role, Process, Results.
 
-`madeAt` must be one of: OPG, TMU Research, TMAV, ASHRAE TMU, Personal. To add a new place, add it to the `MADE_AT` list in `src/content.config.ts`. It then shows up in the filter by itself.
+`madeAt` must be one of: OPG, TMU Research, TMAV, ASHRAE TMU, The STEAM Project, Personal. To add a new place, add it to the `MADE_AT` list in `src/content.config.ts`. It then shows up in the filter by itself.
 
 To add a video to a project, set `video:` to the full YouTube link.
 

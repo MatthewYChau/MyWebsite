@@ -6,7 +6,7 @@
 code: M9 # menu number. M = mains, S = sides, D = desserts
 name: Real Project Name # the real name, no food puns
 section: mains # mains | sides | desserts
-madeAt: Personal # OPG | TMU Research | TMAV | ASHRAE TMU | Personal
+madeAt: Personal # OPG | TMU Research | TMAV | ASHRAE TMU | The STEAM Project | Personal
 description: One plain sentence about the project.
 tags:
   - first tag

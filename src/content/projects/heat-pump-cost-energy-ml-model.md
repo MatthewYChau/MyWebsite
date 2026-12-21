@@ -25,13 +25,15 @@ As an undergraduate research assistant at Toronto Metropolitan University, I hel
 
 ## My Role
 
-I helped design the model as part of a research team.
+I helped design and implement the model as part of a research team.
 
 > TODO: list the parts you worked on yourself (data preparation, model design, testing, reporting).
 
 ## Process
 
-> TODO: describe the data you used, how weather data was brought in, and the kind of model the team chose.
+Weather data was used to improve the model's accuracy.
+
+> TODO: describe the data you used and the kind of model the team chose.
 
 ## Results
 

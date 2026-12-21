@@ -4,34 +4,95 @@
     "role": "Co-President",
     "start": "Oct 2026",
     "end": "Present",
-    "summary": "Competing in a data centre cooling design competition and rebuilding team operations."
-  },
-  {
-    "org": "Ontario Power Generation",
-    "role": "Modification Team Lead, Plant Design",
-    "start": "May 2025",
-    "end": "Aug 2026",
-    "summary": "16-month co-op. Led a portfolio of planned-outage and in-service plant modification projects under engineering change control, and built reporting tools used by 30+ projects across 3 departments."
-  },
-  {
-    "org": "TMU Research",
-    "role": "Undergraduate Research Assistant",
-    "start": "May 2024",
-    "end": "Sep 2024",
-    "summary": "Helped design a machine-learning model evaluating heat-pump cost and energy use for the TRCA, and analyzed energy use across five building types for the West5 Smart Solar Community."
-  },
-  {
-    "org": "TD Insurance",
-    "role": "Catastrophe Insurance Claims Advisor",
-    "start": "May 2023",
-    "end": "Aug 2023",
-    "summary": "Reviewed contractor damage reports to assess coverage on catastrophe insurance claims."
+    "summary": "Co-leading the revival of the TMU student branch with an executive team of about 5, and competing in the ASHRAE Student Design Competition (data centre cooling).",
+    "highlights": [
+      "Organizing a résumé and interview workshop, industry speaker sessions, and field trips to data centres and the TRCA house",
+      "Recruiting and interviewing for Membership Lead, VP Operations and Website Team positions"
+    ]
   },
   {
     "org": "TMAV (Toronto Metropolitan Aerial Vehicles)",
     "role": "Captain",
     "start": "Nov 2022",
     "end": "Present",
-    "summary": "Led the team's pivot from competition-only work to a long-term modular drone. Built recruiting and member-development systems. Manage budget, procurement and funding pitches."
+    "summary": "Lead a student drone team of 100+ members across Mechanical, Electrical, Software, Project Management and Mission Execution. Led the team's pivot from competition-only work to a long-term modular drone.",
+    "highlights": [
+      "Manage procurement and funding pitches",
+      "Built the team's application, hiring and member-development systems, and introduced Jira for planning",
+      "Earlier, as Project Management Lead: managed risk, resources and schedules across subteams, including a 4th place finish of 69 teams at SUAS",
+      "Earlier, as Design and Compliance Lead: managed a team of 6 reviewing drone regulations for the ALMA and SUAS competitions",
+      "Started as a Team Member, helping build the airframe and wire control systems"
+    ]
+  },
+  {
+    "org": "Ontario Power Generation",
+    "role": "Modification Team Lead, Plant Design",
+    "start": "May 2025",
+    "end": "Aug 2026",
+    "summary": "16-month co-op at Darlington. Owned a portfolio of 5 planned-outage and in-service plant modification projects, from design through installation.",
+    "highlights": [
+      "Prepared design modification packages under engineering change control, including pressure boundary and piping modifications",
+      "Managed temporary modifications, and coordinated vendor contracting and on-site installation",
+      "Built project budgets and worked with cost and schedule analysts on forecasting",
+      "Built reporting tools in Power BI, Power Apps, Power Automate, Excel and Python for 30+ projects across 3 departments",
+      "Earned 3 department-wide recognitions"
+    ]
+  },
+  {
+    "org": "TMU Research",
+    "role": "Undergraduate Research Assistant",
+    "start": "May 2024",
+    "end": "Sep 2024",
+    "summary": "Researched residential energy use and heat pumps. Received an Undergraduate Research Award.",
+    "highlights": [
+      "Helped design and implement a machine-learning model evaluating heat-pump cost and energy use for the TRCA",
+      "Analyzed energy use across five building types for the West5 Smart Solar Community in London, Ontario",
+      "Authored a 17-page research paper on how weather affects appliance efficiency and household energy use"
+    ]
+  },
+  {
+    "org": "TD Insurance",
+    "role": "Catastrophe Insurance Claims Advisor",
+    "start": "May 2023",
+    "end": "Aug 2023",
+    "summary": "Reviewed contractor damage reports to assess coverage on Canada-wide claims from 7 major natural disasters, and finalized residential settlements.",
+    "highlights": [
+      "Managed relationships with 100+ clients through the claims process",
+      "Wrote a 7-page procedure manual that was adopted for training new hires"
+    ]
+  },
+  {
+    "org": "The STEAM Project",
+    "role": "Project Designer (Co-op)",
+    "start": "Sep 2021",
+    "end": "Jan 2022",
+    "summary": "Designed STEM project kits, course plans and lessons, and improved existing ones.",
+    "highlights": [
+      "Developed a miniature pinball machine, including its structure, code and lesson plans",
+      "Improved laser-cutting material efficiency across 10+ existing projects",
+      "Taught project assembly classes to 30+ students over 5+ months"
+    ]
+  },
+  {
+    "org": "Olympian Swimming",
+    "role": "Swim Instructor",
+    "start": "Aug 2021",
+    "end": "Nov 2021",
+    "summary": "Taught swimming techniques to 20+ students and tracked their progress.",
+    "highlights": [
+      "Assessed students and graded 10+ report cards, sharing results with families"
+    ]
+  },
+  {
+    "org": "The STEAM Project",
+    "role": "Summer Camp Counsellor",
+    "start": "Jul 2021",
+    "end": "Aug 2021",
+    "summary": "Supervised 50+ campers and led hands-on STEM activities for children in grades 4 and 5.",
+    "highlights": [
+      "Planned daily schedules with 50+ activities over a 2-month program",
+      "Taught campers to fly remote-controlled drones",
+      "Received a positivity award from senior staff"
+    ]
   }
 ]

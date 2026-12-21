@@ -21,17 +21,27 @@ placeholder: false
 
 ## Overview
 
-ASHRAE TMU is the Toronto Metropolitan University student branch of ASHRAE. As Co-President, I am competing in a data centre cooling design competition and rebuilding how the team operates.
+ASHRAE TMU is the Toronto Metropolitan University student branch of ASHRAE. As Co-President, I am competing in the undergraduate category of the ASHRAE Student Design Competition for the 2026-27 cycle, working on data centre cooling, and rebuilding how the team operates.
 
 ## My Role
 
-Co-President of ASHRAE TMU.
+As Co-President of ASHRAE TMU, I:
 
-> TODO: describe your part in the competition design and what you are changing in how the team runs.
+- Co-lead the revival of the branch with an executive team of about 5
+- Plan workshops, field trips and speaker events
+- Recruit and interview for Membership Lead, VP Operations and Website Team positions
+
+> TODO: describe your part in the competition design.
 
 ## Process
 
-> TODO: describe the competition brief, the cooling approach the team is working on, and the outreach you are planning.
+Outreach the branch is planning:
+
+- A résumé and interview workshop
+- Field trips to data centres and the TRCA house
+- Industry speaker sessions and hands-on HVAC software workshops
+
+> TODO: describe the competition brief and the cooling approach the team is working on.
 
 ## Results
 

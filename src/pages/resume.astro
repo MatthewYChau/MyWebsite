@@ -2,7 +2,7 @@
 /**
  * Print-ready résumé. The order slip's receipt links here after checkout.
  * It lists every project, and src/scripts/resume.ts hides the ones that were not ordered.
- * Education, skills and certifications come from src/data/resume.json.
+ * Education, awards, skills and certifications come from src/data/resume.json.
  * Work history comes from src/data/timeline.json. Contact links come from src/data/socials.json.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -14,6 +14,7 @@ const rows = await getOrdered('resume');
 const socials = (await getOrdered('socials')).filter((social) => !social.data.placeholder);
 
 const education = rows.filter((row) => row.data.section === 'education');
+const awards = rows.filter((row) => row.data.section === 'awards').flatMap((row) => row.data.items);
 const skills = rows.filter((row) => row.data.section === 'skills');
 const certifications = rows.filter((row) => row.data.section === 'certifications').flatMap((row) => row.data.items);
 
@@ -77,10 +78,30 @@ const siteHost = Astro.site?.host;
               </div>
               <p class="entry__place">{data.org}</p>
               <p class="entry__text">{data.summary}</p>
+              {data.highlights.length > 0 && (
+                <ul class="resume__list">
+                  {data.highlights.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))
         }
       </section>
+
+      {
+        awards.length > 0 && (
+          <section class="resume__section" aria-labelledby="resume-awards">
+            <h2 id="resume-awards">Awards</h2>
+            <ul class="resume__list">
+              {awards.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
 
       <section class="resume__section" aria-labelledby="resume-projects">
         <h2 id="resume-projects">Projects</h2>
@@ -267,6 +288,12 @@ const siteHost = Astro.site?.host;
 
   .entry__text {
     margin-top: var(--space-1);
+  }
+
+  .resume__list {
+    margin-top: var(--space-1);
+    padding-left: var(--space-4);
+    list-style: disc;
   }
 
   .entry__tags {

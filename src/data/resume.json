@@ -5,33 +5,157 @@
     "place": "Toronto Metropolitan University",
     "dates": "Sep 2022 – Apr 2027",
     "items": [
-      "Relevant courses: Manufacturing Fundamentals, Materials Science, Electrical Circuits, Computer Programming, Statistics, Control Systems, Fluid Mechanics, Applied Thermodynamics, Heat Transfer"
+      "Relevant courses: Applied Thermodynamics, Heat Transfer, Fluid Mechanics, Solid Mechanics, Numerical Analysis, Control Systems, Materials Science, Manufacturing Fundamentals, Electrical Circuits, Computer Programming, Statistics, Engineering Economics",
+      "Fall 2026: Project Management, Finite Element Methods, Advanced Manufacturing, Mechanical Design, Environmental Impact of Thermal Systems"
+    ]
+  },
+  {
+    "section": "awards",
+    "title": "Awards",
+    "items": [
+      "Selected and fully sponsored by the ASHRAE Toronto Chapter to attend the 2027 ASHRAE Winter Conference and AHR Expo in Chicago",
+      "4th of 69 teams at the international Student Unmanned Aerial Systems (SUAS) competition with TMAV",
+      "2nd of 50+ competitors in the Junior Design Challenge (1st among first-year students)",
+      "Undergraduate Research Award for research on residential energy consumption",
+      "Top 10 in Canada for a report on team drone functionality"
+    ]
+  },
+  {
+    "section": "skills",
+    "title": "Plant Design",
+    "items": [
+      "Modification packages",
+      "Engineering change control",
+      "Pressure boundary and piping modifications",
+      "Engineering flowsheets and drawings",
+      "Temporary modifications",
+      "Configuration and records management"
+    ]
+  },
+  {
+    "section": "skills",
+    "title": "Project Management",
+    "items": [
+      "Project budgets",
+      "Cost forecasting",
+      "Stage-gate process",
+      "Vendor contracting",
+      "Procurement",
+      "Scheduling",
+      "Risk and resource management",
+      "Regulatory compliance"
+    ]
+  },
+  {
+    "section": "skills",
+    "title": "Leadership",
+    "items": [
+      "Team leadership",
+      "Recruitment and interviewing",
+      "Funding pitches",
+      "Event planning",
+      "Technical writing",
+      "Public speaking",
+      "Teaching",
+      "Client service"
     ]
   },
   {
     "section": "skills",
     "title": "CAD & Design",
-    "items": ["SolidWorks", "Fusion 360", "Adobe Illustrator", "Tinkercad", "Photoshop", "Figma", "Canva"]
+    "items": [
+      "SolidWorks",
+      "Fusion 360",
+      "Adobe Illustrator",
+      "Tinkercad",
+      "Photoshop",
+      "Figma",
+      "Canva"
+    ]
   },
   {
     "section": "skills",
     "title": "Programming",
-    "items": ["Python (Anaconda)", "MATLAB", "SQL", "RETScreen Expert", "HTML", "CSS", "JavaScript"]
+    "items": [
+      "Python (Anaconda)",
+      "MATLAB",
+      "SQL",
+      "C",
+      "Arduino",
+      "RETScreen Expert",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
   },
   {
     "section": "skills",
     "title": "Frameworks",
-    "items": ["Matplotlib", "NumPy", "Pandas", "scikit-learn", "Seaborn"]
+    "items": [
+      "Matplotlib",
+      "NumPy",
+      "Pandas",
+      "scikit-learn",
+      "Seaborn"
+    ]
   },
   {
     "section": "skills",
     "title": "Office",
-    "items": ["Power BI", "Power Automate", "Power Apps", "Microsoft Excel", "Microsoft Word", "Microsoft Teams", "Notion", "Google Apps"]
+    "items": [
+      "Power BI",
+      "Power Automate",
+      "Power Apps",
+      "Microsoft Excel",
+      "Word",
+      "PowerPoint",
+      "Outlook",
+      "Teams",
+      "SharePoint",
+      "Jira",
+      "Notion",
+      "Google Apps",
+      "Zoom"
+    ]
+  },
+  {
+    "section": "skills",
+    "title": "Metrology",
+    "items": [
+      "Coordinate Measuring Machine (CMM)",
+      "Vernier calipers",
+      "Micrometers",
+      "Gauge blocks"
+    ]
+  },
+  {
+    "section": "skills",
+    "title": "Fabrication",
+    "items": [
+      "3D printing",
+      "Laser cutting",
+      "Vinyl cutting",
+      "Woodworking equipment"
+    ]
   },
   {
     "section": "skills",
     "title": "Electrical",
-    "items": ["Soldering", "Wire crimping", "Circuitry"]
+    "items": [
+      "Soldering",
+      "Wire crimping",
+      "Circuitry"
+    ]
+  },
+  {
+    "section": "skills",
+    "title": "Languages",
+    "items": [
+      "English (fluent)",
+      "Cantonese (conversational)",
+      "Mandarin (beginner)",
+      "Spanish (beginner)"
+    ]
   },
   {
     "section": "certifications",
@@ -39,10 +163,12 @@
     "items": [
       "CSWP (Certified SolidWorks Professional)",
       "CSWA (Certified SolidWorks Associate)",
+      "OPG Modification Team Lead (MTL) Qualification",
       "Basic Drone Pilot License",
       "Python (Coursera)",
       "Laser Cutting & Engraving (MPL)",
-      "G Driver's License"
+      "G Driver's License",
+      "Bronze Cross, Bronze Medallion and CPR training (Lifesaving Society, 2019)"
     ]
   }
 ]

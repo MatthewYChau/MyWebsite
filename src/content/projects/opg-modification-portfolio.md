@@ -25,18 +25,17 @@ placeholder: false
 
 ## Overview
 
-During a 16-month co-op at Ontario Power Generation (OPG), I worked as Modification Team Lead in Plant Design. I led a portfolio of plant modification projects. Some were planned-outage work and some were done while the plant was in service. All of them followed engineering change control.
-
-> TODO: add one or two sentences on the kind of work these modifications covered. Only include what OPG is comfortable having public.
+During a 16-month co-op at Ontario Power Generation (OPG), I worked as Modification Team Lead in Plant Design. I owned a portfolio of 5 plant modification projects at Darlington, from design through installation. Some were planned-outage work and some were done while the plant was in service. The work included pressure boundary and piping modifications, and followed engineering change control.
 
 ## My Role
 
 As Modification Team Lead, I:
 
-- Prepared modification packages
-- Managed temporary modifications
-- Built project budgets
-- Coordinated vendors
+- Prepared and authored design modification packages
+- Managed temporary modification installations and removals
+- Built project budgets and worked with cost and schedule analysts on forecasting
+- Coordinated vendor contracting and on-site installation
+- Maintained modification and configuration management records
 
 ## Process
 
@@ -44,4 +43,7 @@ As Modification Team Lead, I:
 
 ## Results
 
-> TODO: add outcomes you can share, such as the number of projects, the size of the budget or any recognition. Check what can be public first.
+- 5 projects
+- 3 department-wide recognitions
+
+> TODO: add the portfolio value and what the recognitions were for, once you have checked what can be public.

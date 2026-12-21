@@ -57,6 +57,13 @@ const timeline = await getOrdered('timeline');
                   <h3>{data.role}</h3>
                   <p class="made-at">{data.org}</p>
                   <p class="timeline__summary">{data.summary}</p>
+                  {data.highlights.length > 0 && (
+                    <ul class="timeline__highlights">
+                      {data.highlights.map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </li>
             ))
@@ -132,6 +139,15 @@ const timeline = await getOrdered('timeline');
     max-width: var(--prose-max);
     margin-top: var(--space-2);
     color: var(--color-ink-soft);
+  }
+
+  .timeline__highlights {
+    display: grid;
+    gap: var(--space-1);
+    max-width: var(--prose-max);
+    margin-top: var(--space-3);
+    padding-left: var(--space-5);
+    list-style: disc;
   }
 
   @media (min-width: 48rem) {
